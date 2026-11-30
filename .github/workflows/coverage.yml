@@ -63,11 +63,16 @@ jobs:
           --fail-under-lines "$MIN_LINE_COVERAGE"
 
       # Runs even when the threshold check failed, so Codecov still shows the drop. Needs the CODECOV_TOKEN repository secret.
+      # Pull requests from Dependabot and forks get no Actions secrets, and Codecov rejects tokenless uploads
+      # to a protected branch, so the upload is skipped when the token is empty (the threshold check above still runs).
+      # To get coverage reports on Dependabot PRs too, add CODECOV_TOKEN as a Dependabot secret as well.
       - name: Upload the report to Codecov
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && env.CODECOV_TOKEN != '' }}
+        env:
+          CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
         uses: codecov/codecov-action@v7
         with:
-          token: ${{ secrets.CODECOV_TOKEN }}
+          token: ${{ env.CODECOV_TOKEN }}
           files: lcov.info
           disable_search: true
           fail_ci_if_error: true
