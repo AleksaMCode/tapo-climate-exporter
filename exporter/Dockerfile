@@ -17,6 +17,12 @@ RUN --mount=type=cache,target=/usr/local/cargo/registry \
 # ---- Runtime stage -------------------------------------------------------
 FROM debian:bookworm-slim
 
+# Apply Debian security updates that are newer than the base image, so the
+# image does not ship packages with known, already fixed vulnerabilities.
+RUN apt-get update \
+    && apt-get upgrade -y --no-install-recommends \
+    && rm -rf /var/lib/apt/lists/*
+
 RUN useradd --system --create-home --home-dir /app --shell /usr/sbin/nologin exporter
 WORKDIR /app
 
