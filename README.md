@@ -5,7 +5,7 @@
 # Tapo Climate Exporter
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](https://opensource.org/licenses/MIT)
-[![Go 1.100.0](https://img.shields.io/badge/rust-1.100.0-B7410E.svg)](https://releases.rs/docs/1.100.0/)
+[![Rust 1.100.0](https://img.shields.io/badge/rust-1.100.0-B7410E.svg)](https://releases.rs/docs/1.100.0/)
 [![Code style: rustfmt](https://img.shields.io/badge/code%20style%20-rustfmt-e3773e.svg)](https://rust-lang.github.io/rustfmt)
 ![](https://img.shields.io/github/v/release/AleksaMCode/tapo-climate-exporter)
 [![Test](https://github.com/AleksaMCode/tapo-climate-exporter/actions/workflows/test.yml/badge.svg?branch=main)](https://github.com/AleksaMCode/tapo-climate-exporter/actions/workflows/test.yml)
