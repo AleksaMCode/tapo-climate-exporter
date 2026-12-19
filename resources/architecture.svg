@@ -1,0 +1,150 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 544" width="1060" height="544" role="img" aria-labelledby="t d">
+  <title id="t">Tapo Climate Exporter architecture</title>
+  <desc id="d">Four indoor sensors and one terrace sensor report over radio to a Tapo H100 hub. A Rust exporter polls the hub and exposes metrics, Prometheus scrapes and stores them, and Grafana shows them in a dashboard.</desc>
+  <style>
+    .bg { fill: #ffffff; }
+    .zone { fill: #f6f8fa; stroke: #d0d7de; }
+    .card { fill: #ffffff; stroke: #d0d7de; }
+    .t { fill: #1f2328; font: 600 15px -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; }
+    .h { fill: #1f2328; font: 600 17px -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; }
+    .s { fill: #59636e; font: 400 12px -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; }
+    .m { fill: #59636e; font: 400 11.5px ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace; }
+    .z { fill: #59636e; font: 600 11px -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; letter-spacing: .4px; }
+    .l { fill: #59636e; font: 400 12px -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; }
+    .wire { fill: none; stroke: #6e7781; stroke-width: 1.5; }
+    .radio { stroke-dasharray: 5 4; }
+    .head { fill: #6e7781; }
+    .indoor { fill: #0f8a7e; color: #0f8a7e; }
+    .outdoor { fill: #c2710c; color: #c2710c; }
+    .hub { fill: #2f81f7; }
+    .rust { fill: #b7410e; }
+    .prom { fill: #e6522c; }
+    .graf { fill: #f2a900; }
+    .view { fill: #8250df; }
+    @media (prefers-color-scheme: dark) {
+      .bg { fill: #0d1117; }
+      .zone { fill: #161b22; stroke: #30363d; }
+      .card { fill: #0d1117; stroke: #3d444d; }
+      .t, .h { fill: #e6edf3; }
+      .s, .m, .z, .l { fill: #9198a1; }
+      .wire { stroke: #8b949e; }
+      .head { fill: #8b949e; }
+      .indoor { fill: #2dd4bf; color: #2dd4bf; }
+      .outdoor { fill: #f0a84a; color: #f0a84a; }
+    }
+  </style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path class="head" d="M0,0 L10,5 L0,10 z"/>
+    </marker>
+    <g id="thermo">
+      <rect x="-3" y="-13" width="6" height="18" rx="3" fill="currentColor"/>
+      <circle cx="0" cy="8" r="6" fill="currentColor"/>
+    </g>
+  </defs>
+
+  <rect class="bg" width="1060" height="544" rx="12"/>
+  <text class="h" x="32" y="40">Tapo Climate Exporter · architecture</text>
+
+  <!-- Indoor sensors -->
+  <rect class="zone" x="32" y="64" width="236" height="306" rx="10"/>
+  <text class="z" x="48" y="87">INDOOR · placement="indoor"</text>
+  <g>
+    <rect class="card" x="48" y="100" width="204" height="56" rx="8"/>
+    <rect class="indoor" x="48" y="108" width="4" height="40" rx="2"/>
+    <use href="#thermo" class="indoor" x="72" y="130"/>
+    <text class="t" x="92" y="124">Indoor sensor 1</text>
+    <text class="s" x="92" y="143">Tapo T310 / T315</text>
+  </g>
+  <g>
+    <rect class="card" x="48" y="166" width="204" height="56" rx="8"/>
+    <rect class="indoor" x="48" y="174" width="4" height="40" rx="2"/>
+    <use href="#thermo" class="indoor" x="72" y="196"/>
+    <text class="t" x="92" y="190">Indoor sensor 2</text>
+    <text class="s" x="92" y="209">Tapo T310 / T315</text>
+  </g>
+  <g>
+    <rect class="card" x="48" y="232" width="204" height="56" rx="8"/>
+    <rect class="indoor" x="48" y="240" width="4" height="40" rx="2"/>
+    <use href="#thermo" class="indoor" x="72" y="262"/>
+    <text class="t" x="92" y="256">Indoor sensor 3</text>
+    <text class="s" x="92" y="275">Tapo T310 / T315</text>
+  </g>
+  <g>
+    <rect class="card" x="48" y="298" width="204" height="56" rx="8"/>
+    <rect class="indoor" x="48" y="306" width="4" height="40" rx="2"/>
+    <use href="#thermo" class="indoor" x="72" y="328"/>
+    <text class="t" x="92" y="322">Indoor sensor 4</text>
+    <text class="s" x="92" y="341">Tapo T310 / T315</text>
+  </g>
+
+  <!-- Terrace sensor -->
+  <rect class="zone" x="32" y="386" width="236" height="110" rx="10"/>
+  <text class="z" x="48" y="409">TERRACE · placement="outdoor"</text>
+  <g>
+    <rect class="card" x="48" y="422" width="204" height="56" rx="8"/>
+    <rect class="outdoor" x="48" y="430" width="4" height="40" rx="2"/>
+    <use href="#thermo" class="outdoor" x="72" y="452"/>
+    <text class="t" x="92" y="446">Terrace sensor</text>
+    <text class="s" x="92" y="465">Tapo T310 / T315</text>
+  </g>
+
+  <!-- Radio links -->
+  <path class="wire radio" marker-end="url(#a)" d="M252,128 C312,128 312,236 372,236"/>
+  <path class="wire radio" marker-end="url(#a)" d="M252,194 C312,194 312,248 372,248"/>
+  <path class="wire radio" marker-end="url(#a)" d="M252,260 L372,260"/>
+  <path class="wire radio" marker-end="url(#a)" d="M252,326 C312,326 312,272 372,272"/>
+  <path class="wire radio" marker-end="url(#a)" d="M252,450 C312,450 312,284 372,284"/>
+  <text class="l" x="368" y="150" text-anchor="middle">sub-GHz radio</text>
+  <text class="l" x="368" y="167" text-anchor="middle">temp + humidity</text>
+
+  <!-- Hub -->
+  <rect class="card" x="372" y="206" width="176" height="108" rx="8"/>
+  <rect class="hub" x="372" y="206" width="176" height="5" rx="2.5"/>
+  <text class="t" x="460" y="244" text-anchor="middle">Tapo H100 hub</text>
+  <text class="s" x="460" y="266" text-anchor="middle">collects every reading</text>
+  <text class="s" x="460" y="285" text-anchor="middle">Wi-Fi · fixed IP</text>
+
+  <!-- Hub -> exporter -->
+  <text class="l" x="600" y="150" text-anchor="middle">polls local API</text>
+  <text class="l" x="600" y="167" text-anchor="middle">every 60 s</text>
+
+  <!-- Server -->
+  <rect class="zone" x="700" y="64" width="328" height="432" rx="10"/>
+  <text class="z" x="724" y="87">HOME SERVER · DOCKER COMPOSE</text>
+  <path class="wire" marker-end="url(#a)" d="M548,260 C636,260 636,148 724,148"/>
+
+  <rect class="card" x="724" y="104" width="280" height="88" rx="8"/>
+  <rect class="rust" x="724" y="112" width="4" height="72" rx="2"/>
+  <text class="t" x="744" y="134">tapo-climate-exporter</text>
+  <text class="s" x="744" y="154">Rust service · caches latest readings</text>
+  <text class="m" x="744" y="174">:9101/metrics</text>
+
+  <path class="wire" marker-end="url(#a)" d="M864,192 L864,240"/>
+  <text class="l" x="876" y="220">scrapes every 60 s</text>
+
+  <rect class="card" x="724" y="240" width="280" height="88" rx="8"/>
+  <rect class="prom" x="724" y="248" width="4" height="72" rx="2"/>
+  <text class="t" x="744" y="270">Prometheus</text>
+  <text class="s" x="744" y="290">Time-series storage · 1 year retention</text>
+  <text class="m" x="744" y="310">:9090</text>
+
+  <path class="wire" marker-end="url(#a)" d="M864,328 L864,376"/>
+  <text class="l" x="876" y="356">PromQL queries</text>
+
+  <rect class="card" x="724" y="376" width="280" height="88" rx="8"/>
+  <rect class="graf" x="724" y="384" width="4" height="72" rx="2"/>
+  <text class="t" x="744" y="406">Grafana</text>
+  <text class="s" x="744" y="426">Tapo Climate dashboard</text>
+  <text class="m" x="744" y="446">:3000 · reachable on the LAN</text>
+
+  <!-- Viewer -->
+  <path class="wire" marker-end="url(#a)" d="M724,420 L548,420"/>
+  <text class="l" x="624" y="410" text-anchor="middle">dashboard · HTTP</text>
+  <rect class="card" x="372" y="382" width="176" height="76" rx="8"/>
+  <rect class="view" x="372" y="382" width="176" height="5" rx="2.5"/>
+  <text class="t" x="460" y="418" text-anchor="middle">Browser</text>
+  <text class="s" x="460" y="439" text-anchor="middle">any device on the LAN</text>
+
+  <text class="s" x="32" y="524">Arrows follow the data. Dashed: radio link. Solid: HTTP on the local network.</text>
+</svg>
