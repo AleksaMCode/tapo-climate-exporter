@@ -22,7 +22,23 @@ width="100%"
 class="center"
 />
 <p align="center">
-    <label><b>Fig. 1</b>: Tapo Climate Exporter <code>0.1.0</code> Grafana dashboard</label>
+    <label><b>Fig. 1</b>: Tapo Climate Exporter <code>0.1.0</code> example Grafana dashboard</label>
+    </p>
+</p>
+
+## How it works
+
+The sensors report to the hub over radio. The exporter polls the hub on the local network and exposes the readings as metrics, Prometheus scrapes and stores them, and Grafana shows them.
+
+<p align="center">
+<img
+src="./resources/architecture.svg?raw=true"
+alt="Tapo Climate Exporter architecture"
+width="100%"
+class="center"
+/>
+<p align="center">
+    <label><b>Fig. 2</b>: Example setup with four indoor sensors and one on the terrace</label>
     </p>
 </p>
 
